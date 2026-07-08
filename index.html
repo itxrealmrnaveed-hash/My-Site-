@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RenveX - Earn Smart</title>
+    <title>Earnifty - Earn Smart</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -46,10 +46,9 @@
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding-bottom: 70px; /* Space for bottom nav */
+            padding-bottom: 70px;
         }
 
-        /* Mobile Container to mimic App view */
         .app-container {
             width: 100%;
             max-width: 480px;
@@ -58,7 +57,6 @@
             position: relative;
         }
 
-        /* Reusable Components */
         .card {
             background: var(--card-bg);
             backdrop-filter: blur(10px);
@@ -89,7 +87,6 @@
             transform: scale(0.98);
         }
 
-        /* Header Style */
         .app-header {
             display: flex;
             justify-content: space-between;
@@ -117,12 +114,11 @@
 
         .logo-text {
             font-weight: 800;
-            font-size: 24px;
+            font-size: 26px;
             letter-spacing: 1px;
         }
         .logo-text span { color: var(--primary-color); }
 
-        /* Pages Control */
         .page {
             display: none;
         }
@@ -130,22 +126,11 @@
             display: block;
         }
 
-        /* Dashboard Specific */
         .balance-card {
             background: linear-gradient(135deg, #6366f1, #4f46e5);
             color: white;
             position: relative;
             overflow: hidden;
-        }
-        .balance-card::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 150px;
-            height: 150px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
         }
 
         .stats-grid {
@@ -171,7 +156,6 @@
             font-size: 18px;
         }
 
-        /* Grid Shortcuts */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -190,7 +174,6 @@
             font-size: 22px;
         }
 
-        /* Bottom Navigation */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -224,7 +207,6 @@
             color: var(--primary-color);
         }
 
-        /* Login Page View */
         .login-screen {
             min-height: 80vh;
             display: flex;
@@ -255,7 +237,6 @@
             border-color: rgba(255,255,255,0.1);
         }
 
-        /* Tasks Style */
         .task-card {
             border-left: 4px solid var(--primary-color);
         }
@@ -269,7 +250,6 @@
             color: var(--accent-color);
         }
 
-        /* Marquee Alert */
         .alert-marquee {
             background: rgba(245, 158, 11, 0.1);
             color: var(--accent-color);
@@ -279,7 +259,6 @@
             font-size: 13px;
         }
 
-        /* Tabs inside Withdraw */
         .tab-container {
             display: flex;
             gap: 10px;
@@ -309,19 +288,19 @@
         <div id="login-page" class="page active">
             <div class="login-screen">
                 <div style="text-align: center; margin-bottom: 40px;">
-                    <h1 class="logo-text">RENVE<span>X</span></h1>
+                    <h1 class="logo-text">EARNIFTY</h1>
                     <p style="color: var(--text-muted); margin-top: 5px;">Sign in to your account</p>
                 </div>
                 <div class="card">
                     <div class="input-group">
                         <i class="fa-solid fa-envelope"></i>
-                        <input type="email" placeholder="Email" value="demo@renvex.com">
+                        <input type="email" placeholder="Email" value="demo@earnifty.com">
                     </div>
                     <div class="input-group">
                         <i class="fa-solid fa-lock"></i>
                         <input type="password" placeholder="Password" value="123456">
                     </div>
-                    <button class="btn-primary" onclick="switchPage('dashboard-page', true)">Sign In</button>
+                    <button class="btn-primary" onclick="forceLogin()">Sign In</button>
                 </div>
             </div>
         </div>
@@ -342,7 +321,7 @@
             </div>
 
             <div class="alert-marquee">
-                <marquee scrollamount="4">🚀 Earn smart, grow fast - your success start today with Renvex!</marquee>
+                <marquee scrollamount="4">🚀 Welcome to Earnifty! Start rating daily tasks to grow your revenue easily.</marquee>
             </div>
 
             <div class="card balance-card">
@@ -402,19 +381,6 @@
                 </div>
                 <button class="btn-primary" style="padding: 8px 15px; font-size: 14px;" onclick="completeTask('task-1', 1.121)">Complete Task</button>
             </div>
-
-            <div class="card task-card" id="task-2">
-                <h4>Task #2: Rate New York City Skyline</h4>
-                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Reward: <span style="color: var(--success-color); font-weight:600;">+$1.121</span></p>
-                <div class="rating-stars" onclick="handleRating(this)">
-                    <i class="fa-solid fa-star" data-value="1"></i>
-                    <i class="fa-solid fa-star" data-value="2"></i>
-                    <i class="fa-solid fa-star" data-value="3"></i>
-                    <i class="fa-solid fa-star" data-value="4"></i>
-                    <i class="fa-solid fa-star" data-value="5"></i>
-                </div>
-                <button class="btn-primary" style="padding: 8px 15px; font-size: 14px;" onclick="completeTask('task-2', 1.121)">Complete Task</button>
-            </div>
         </div>
 
         <div id="rewards-page" class="page">
@@ -422,44 +388,29 @@
             <div class="card" style="text-align: center;">
                 <div class="stat-icon" style="margin: 0 auto 15px auto; width: 60px; height: 60px; font-size: 28px; background: rgba(16, 185, 129, 0.1); color: var(--success-color);"><i class="fa-solid fa-trophy"></i></div>
                 <h3>3 Active Team Members</h3>
-                <p style="color: var(--text-muted); font-size: 13px; margin: 5px 0 15px 0;">Claim your weekly network growth bonus.</p>
-                <button class="btn-primary" style="background: var(--success-color); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);" onclick="alert('Reward Claimed Successfully!')">Claim $1.00 Bonus</button>
+                <button class="btn-primary" style="background: var(--success-color); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);" onclick="alert('Reward Claimed!')">Claim $1.00 Bonus</button>
             </div>
         </div>
 
         <div id="withdraw-page" class="page">
             <h2 style="margin-bottom: 20px; font-size: 20px;"><i class="fa-solid fa-money-bill-transfer" style="color: var(--primary-color); margin-right: 10px;"></i>Withdraw Funds</h2>
-            
             <div class="tab-container">
                 <button class="tab-btn active" onclick="switchWithdrawTab('easypaisa')">Bank/EasyPaisa</button>
                 <button class="tab-btn" onclick="switchWithdrawTab('crypto')">Crypto Wallet</button>
             </div>
-
             <div class="card">
                 <div id="easypaisa-fields">
                     <div class="input-group">
                         <i class="fa-solid fa-building-columns"></i>
                         <input type="text" placeholder="EasyPaisa / Account No" value="03236617490">
                     </div>
-                    <div class="input-group">
-                        <i class="fa-solid fa-user"></i>
-                        <input type="text" placeholder="Account Holder Name" value="Usman Khan">
-                    </div>
                 </div>
-
                 <div id="crypto-fields" style="display: none;">
                     <div class="input-group">
                         <i class="fa-solid fa-key"></i>
-                        <input type="text" placeholder="USDT (TRC20) Wallet Address">
+                        <input type="text" placeholder="USDT Wallet Address">
                     </div>
                 </div>
-
-                <div class="input-group">
-                    <i class="fa-solid fa-dollar-sign"></i>
-                    <input type="number" placeholder="Amount (USD)" value="11.213">
-                </div>
-                <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 15px;">Minimum withdrawal amount is $1.00</p>
-                
                 <button class="btn-primary" onclick="processWithdraw()">Confirm Withdrawal</button>
             </div>
         </div>
@@ -467,26 +418,11 @@
         <div id="network-page" class="page">
             <h2 style="margin-bottom: 20px; font-size: 20px;"><i class="fa-solid fa-share-nodes" style="color: var(--primary-color); margin-right: 10px;"></i>Invite Friends</h2>
             <div class="card">
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">Your Unique Invite Link:</p>
-                <div class="input-group" style="margin-bottom: 15px;">
+                <div class="input-group">
                     <i class="fa-solid fa-link"></i>
-                    <input type="text" readonly value="https://renvex.co/signup?ref=9330" id="invite-link-input" style="background: rgba(0,0,0,0.02);">
+                    <input type="text" readonly value="https://earnifty.netlify.app/signup?ref=9330" id="invite-link-input">
                 </div>
                 <button class="btn-primary" onclick="copyLink()">Copy Link</button>
-            </div>
-
-            <div class="card">
-                <h3 style="font-size: 16px; margin-bottom: 15px;">My Network Members</h3>
-                <div style="display: flex; flex-direction: column; gap: 12px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 14px;">
-                        <span>Asif Ali</span>
-                        <span style="color: var(--success-color); font-weight: 500;">Active</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 14px;">
-                        <span>Zahid Khan</span>
-                        <span style="color: var(--success-color); font-weight: 500;">Active</span>
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -497,4 +433,82 @@
             </div>
             <div class="nav-item" onclick="switchPage('tasks-page')">
                 <i class="fa-solid fa-list-check"></i>
-   
+                <span>Tasks</span>
+            </div>
+            <div class="nav-item" onclick="switchPage('rewards-page')">
+                <i class="fa-solid fa-gift"></i>
+                <span>Rewards</span>
+            </div>
+            <div class="nav-item" onclick="switchPage('withdraw-page')">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Withdraw</span>
+            </div>
+            <div class="nav-item" onclick="switchPage('network-page')">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Invite</span>
+            </div>
+        </nav>
+
+    </div>
+
+    <script>
+        function forceLogin() {
+            switchPage('dashboard-page', true);
+        }
+
+        function switchPage(pageId, showNav = false) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+
+            if(showNav || pageId !== 'login-page') {
+                document.getElementById('app-nav').style.display = 'flex';
+            }
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if(pageId.includes('dashboard') && item.innerText === 'Home') item.classList.add('active');
+                if(pageId.includes('tasks') && item.innerText === 'Tasks') item.classList.add('active');
+                if(pageId.includes('rewards') && item.innerText === 'Rewards') item.classList.add('active');
+                if(pageId.includes('withdraw') && item.innerText === 'Withdraw') item.classList.add('active');
+                if(pageId.includes('network') && item.innerText === 'Invite') item.classList.add('active');
+            });
+            window.scrollTo(0, 0);
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-toggle');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                icon.className = 'fa-solid fa-moon';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                icon.className = 'fa-solid fa-sun';
+            }
+        }
+
+        function handleRating(container) {
+            const stars = container.querySelectorAll('i');
+            stars.forEach((star, index) => {
+                star.onclick = function() {
+                    stars.forEach((s, i) => {
+                        if(i <= index) s.classList.add('active');
+                        else s.classList.remove('active');
+                    });
+                }
+            });
+        }
+
+        function completeTask(taskId, rewardAmount) {
+            const balEl = document.getElementById('main-balance');
+            let currentBal = parseFloat(balEl.innerText);
+            balEl.innerText = (currentBal + rewardAmount).toFixed(3);
+            document.getElementById(taskId).style.display = 'none';
+            alert(`🎉 Task Completed! +$${rewardAmount} added.`);
+        }
+
+        function switchWithdrawTab(type) {
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(b => b.classL   
